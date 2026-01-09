@@ -122,7 +122,7 @@ plot_param <- function(d_phi, d_y, parameter, subset = NULL) {
 
   d1 <- d_phi %>% 
     mutate(focal_param = factor(get(parameter))) %>% 
-    {`if`(!is.null(subset), filter_(., subset), .)}
+    {`if`(!is.null(subset), filter(., !!rlang::parse_expr(subset)), .)}
 
   p1 <- ggplot(d1) +
     facet_grid(scenario ~ .) +
@@ -134,7 +134,7 @@ plot_param <- function(d_phi, d_y, parameter, subset = NULL) {
   
   d2 <- d_y %>% 
     mutate(focal_param = factor(get(parameter))) %>% 
-    {`if`(!is.null(subset), filter_(., subset), .)}
+    {`if`(!is.null(subset), filter(., !!rlang::parse_expr(subset)), .)}
   p2 <- ggplot(d2) +
     facet_grid(scenario ~ .) +
     geom_histogram(aes_string(x = 'y', y = '..density..', fill = 'focal_param'), 
